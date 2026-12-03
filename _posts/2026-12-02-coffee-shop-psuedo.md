@@ -63,6 +63,15 @@ We'll normalize these signals so that a higher amplitude signal doesn't have mor
 $\operatorname{norm}_{2}(\mathbf{x}_i) = 
 \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
 
+
+Test 1: $\mathbf{x}_i$
+
+Test 2: $\sum_{n=0}^{M-1}x_i[n]^2$
+
+Test 3: $\sqrt{\sum_{n=0}^{M-1}x_i[n]^2}$
+
+Test 4: $\langle \mathbf{x}_i,\mathbf{x}_j\rangle$
+
 Or:
 
 $\hat{\mathbf{x}}_i =
