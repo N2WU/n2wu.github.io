@@ -50,21 +50,21 @@ $\mathbf{X} =
 
 Next, we calculate the inner product for signals at indicies $i$ and $j$:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
-\mathbf{x}_i^T\mathbf{x}_j$
+$\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle =
+\mathbf{x}_{i}^T\mathbf{x}_{j}$
 
 Expanded:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \sum_{n=0}^{M-1} x_{i}[n]x_{j}[n]$
+$\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle = \sum_{n=0}^{M-1} x_{i}[n]x_{j}[n]$
 
 We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
 
-$\operatorname{norm}_2(\mathbf{x}_i) = \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
+$\operatorname{norm}_{2}(\mathbf{x}_i) = \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
 
 Or:
 
 $\hat{\mathbf{x}}_i =
-\frac{\mathbf{x}_i}{\|\mathbf{x}_i\|_2}$
+\frac{\mathbf{x}_i}{\|\mathbf{x}_i\|_{2}}$
 
 The number of unique pairwise comparisons for a vocabulary of $N$ words is given by the binomial coefficient:
 
