@@ -50,15 +50,15 @@ $\mathbf{X} =
 
 Next, we calculate the inner product for signals at indicies $i$ and $j$:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \mathbf{x}_{i}^T\mathbf{x}_{j}$
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \mathbf{x}_i^T \mathbf{x}_j$
 
 Expanded,
 
-$\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle = \sum_{n=0}^{M-1} x_{i}[n]x_{j}[n]$
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = $\sum_{n=0}^{M-1}x_i[n]$
 
 We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal,
 
-$\operatorname{norm}_{2}(\mathbf{x}_i) = \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
+$\vert\vert\mathbf{x}_i \vert\vert_2 = \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
 
 
 Test 1: $\mathbf{x}_i$
@@ -71,7 +71,7 @@ Test 4: $\langle \mathbf{x}_i,\mathbf{x}_j\rangle$
 
 Or:
 
-$\hat{\mathbf{x}}_i = \frac{\mathbf{x}_i}{\|\mathbf{x}_i\|_{2}}$
+$\hat{\mathbf{x}}_i = \frac{\mathbf{x}_i}{\vert\mathbf{x}_i\vert^2}$
 
 The number of unique pairwise comparisons for a vocabulary of $N$ words is given by the binomial coefficient:
 
