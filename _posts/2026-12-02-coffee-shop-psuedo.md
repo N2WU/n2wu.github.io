@@ -53,13 +53,15 @@ Next, we calculate the inner product for signals at indicies $i$ and $j$:
 $\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle =
 \mathbf{x}_{i}^T\mathbf{x}_{j}$
 
-Expanded:
+Expanded,
 
-$\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle = \sum_{n=0}^{M-1} x_{i}[n]x_{j}[n]$
+$\langle \mathbf{x}_{i},\mathbf{x}_{j}\rangle =
+ \sum_{n=0}^{M-1} x_{i}[n]x_{j}[n]$
 
-We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
+We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal,
 
-$\operatorname{norm}_{2}(\mathbf{x}_i) = \sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
+$\operatorname{norm}_{2}(\mathbf{x}_i) = 
+\sqrt{\sum_{n=0}^{M-1} x_{i}[n]^2}$
 
 Or:
 
