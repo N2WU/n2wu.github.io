@@ -28,7 +28,7 @@ $i^* = \underset{i\in S}{\operatorname{argmin}}
 
 Here, $\rho_{ij}$ is the [Pearson Correlation Coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), defined as:
 
-$\boxed{\rho_{ij} = \frac{\operatorname{cov}(x_i,x_j)}{\sigma_{i}\sigma_{j}}}$
+$\rho_{ij} = \frac{\operatorname{cov}(x_i,x_j)}{\sigma_{i}\sigma_{j}}$
 
 I'll talk here about mutual coherence, then about how I'm actually measuring my names.
 
@@ -57,13 +57,11 @@ $\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
 
 Expanded:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
-\Sigma^{M-1}_{n=0}x_{i}[n]x_{j}[n]$
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \Sum^{M-1}_{n=0} x_{i}[n]x_{j}[n]$
 
 We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
 
-$\|\mathbf{x}_i\|_2 =
-\sqrt{\sum_{n=0}^{M-1}x_i[n]^2}$
+$\vert\mathbf{x}_i\vert_2 = \sqrt{\sum_{n=0}^{M-1}x_i[n]^2}$
 
 Or:
 
@@ -82,7 +80,7 @@ For a vocabulary containing 101 words:
 
 $P = \frac{101(100)}{2}$
 
-$\boxed{P = 5050}$
+$P = 5050$
 
 Therefore, you only need 5,050 unique pairwise coherence calculations to determine the order of best-performing names.
 
