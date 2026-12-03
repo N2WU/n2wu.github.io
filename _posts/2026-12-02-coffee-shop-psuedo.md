@@ -17,40 +17,58 @@ Luckily we can mathematically select a finely-crafted Coffee Shop Psuedo (nay, a
 
 ## Statistical Approach
 
-I have a set of the 100 most common U.S. English names pulled from the [Census Bureau](https://www.ssa.gov/OACT/babynames/decades/century.html) over the last century. I made it 101 by adding my own to the start. With each name $i$, I want to compare each name against each other name and find the single name that is the most acoustically distinct. In more mathematical terms, I'm finding the _pairwise_ correlation (between each name pair). Then, I'm taking the mean mutual coherence value $\mu_i$ of each name $i$ across its pairs to find the _minimum mean pairwise correlation_:
+I have a set of the 100 most common U.S. English names pulled from the [Census Bureau](https://www.ssa.gov/OACT/babynames/decades/century.html) over the last century. I made it 101 by adding my own to the start. With each name $i$, I want to compare each name against each other name and find the single name that is the most acoustically distinct. In more mathematical terms, I'm finding the name that minimizes the mean _pairwise correlation_:
 
-$\boxed{i^* = \underset{i}{\operatorname{argmin}}\ \mu_i}$
+$i^* = \underset{i\in S}{\operatorname{argmin}}
+\left[
+\frac{1}{N-1}
+\sum_{\substack{j\in S}}
+\rho_{ij}
+\right]$
+
+Here, $\rho_{ij}$ is the [Pearson Correlation Coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), defined as:
+
+$\boxed{\rho_{ij} = \frac{\operatorname{cov}(x_i,x_j)}{\sigma_{i}\sigma_{j}}}$
 
 I'll talk here about mutual coherence, then about how I'm actually measuring my names.
 
 ### Background: Mutual Coherence
 
-The mutual coherence between two normalized signals is defined as the absolute value of their inner product:
+To find the pairwise mutual coherence, we have to take a step back and form each name into discrete samples - just like typical digital signal processing methods.
 
-$\boxed{\mu_{ij} =\left|\hat{\mathbf{x}}_i^T\hat{\mathbf{x}}_j\right|}$
+Each word is represented by a discrete-time signal containing M samples:
 
-Expanding the inner product gives:
+$\mathbf{x}_i =
+[x_i[0],x_i[1],\ldots,x_i[M-1]]^T$
 
-$\mu_{ij} =\frac{\left|\sum_{k=0}^{M-1}x_i[k]x_j[k]\right|}{\sqrt{\sum_{k=0}^{M-1}x_i[k]^2}\sqrt{\sum_{k=0}^{M-1}x_j[k]^2}}$
+All signal vectors (each name) can be arranged into a matrix:
 
-The resulting coherence measurement is bounded:
+$\mathbf{X} =
+\begin{bmatrix}
+| & | & & |\\
+\mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_N\\
+| & | & & |
+\end{bmatrix}$
 
-$0 \leq \mu_{ij} \leq 1$
+Next, we calculate the inner product for signals at indicies $i$ and $j$:
 
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
+\mathbf{x}_i^T\mathbf{x}_j$
 
-To make the matrix of every pair, I constructed a symmetric matrix of inner products, sometimes called a [Gram Matrix](https://en.wikipedia.org/wiki/Gram_matrix).
+Expanded:
 
-Define the absolute coherence matrix as:
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
+\Sigma^{M-1}_{n=0}x_{i}[n]x_{j}[n]$
 
-$\mathbf{C} =\begin{bmatrix}1 & \mu_{12} & \cdots & \mu_{1N} \\mu_{21} & 1 & \cdots & \mu_{2N} \\vdots & \vdots & \ddots & \vdots \\mu_{N1} & \mu_{N2} & \cdots & 1\end{bmatrix}$
+We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
 
-The diagnol elements (cross-correlation between the same name) will be unity - this makes intuitive sense since a name, compared to the same name, will have the same properties.
+$\|\mathbf{x}_i\|_2 =
+\sqrt{\sum_{n=0}^{M-1}x_i[n]^2}$
 
-The matrix is symmetric:
+Or:
 
-$\mu_{ij} = \mu_{ji}$
-
-Consequently, calculating the coherence between word $i$ and word $j$ eliminates the need to calculate the reverse comparison.
+$\hat{\mathbf{x}}_i =
+\frac{\mathbf{x}_i}{\|\mathbf{x}_i\|_2}$
 
 The number of unique pairwise comparisons for a vocabulary of $N$ words is given by the binomial coefficient:
 
@@ -68,21 +86,7 @@ $\boxed{P = 5050}$
 
 Therefore, you only need 5,050 unique pairwise coherence calculations to determine the order of best-performing names.
 
-As previously stated, this is the common approach for mutual coherence:
-
-$\mu(\mathcal{D}) =\max_{i \neq j}\left|\hat{\mathbf{x}}_i^T\hat{\mathbf{x}}_j\right|$
-
-But since I'm trying to find the best name against all other names, not just the best pair (ie, if I wanted to never get mistaken for Lucas, I'd pick Joe), I am taking the mean of all pairs:
-
-$\boxed{\bar{\mu}(\mathcal{D}) =\frac{1}{\binom{N}{2}}\sum_{i=1}^{N-1}\sum_{j=i+1}^{N}\mu_{ij}}$
-
-And with the previously mentioned 5050 calculations:
-
-$\bar{\mu} =\frac{1}{5050}\sum_{i<j}\mu_{ij}$
-
-The optimization goal is then:
-
-$\boxed{\mathcal{D}^{*} =\underset{\mathcal{D}}{\operatorname{argmin}}\ \bar{\mu}(\mathcal{D})}$
+This approach would probably work with speech signals (just using a discrete-sampled audio signal), but there are some speech-specific processing approaches I'm using to optimize the vocal characteristics. Generally I am still taking the discrete matrix and finding pairwise Pearson coefficients.
 
 ## Background: Speech Processing Basics (What's in a name?)
 
@@ -112,7 +116,7 @@ spectrum.
 
 In signal processing terms, the cepstrum is more formally defined as the inverse DFT of the log magnitude of the DFT of a signal; hence, for a windowed frame of speech x[n]:
 
-$c[n] = \sum_{k=0}^{N-1}\log\left(\left|\sum_{m=0}^{N-1}x[m]e^{-j\frac{2\pi}{N}km}\right|\right)e^{j\frac{2\pi}{N}kn}$
+$c[n] = \sum_{k=0}^{N-1}\log\left(\lvert\sum_{m=0}^{N-1}x[m]e^{-j\frac{2\pi}{N}km}\rvert\right)e^{j\frac{2\pi}{N}kn}$
 
 For the energy, I simply take the sum over time of the power of the signal:
 
