@@ -94,7 +94,7 @@ Obviously we will take the fourier transform of the speech signal to analyze its
 
 $\operatorname{mel}(f) = 1127 \ln\left(1 + \frac{f}{700}\right)$
 
-The stanford textbook accomplishes this by using filterbanks. Therefore, I can take filter coeffecients as (generally) power-channel measurements over wide bands of my received frequency. We are concerned with the **MFCC* or Mel Frequency Cepstral Coefficients.
+The stanford textbook accomplishes this by using filterbanks. Therefore, I can take filter coeffecients as (generally) power-channel measurements over wide bands of my received frequency. We are concerned with the **MFCC** or Mel Frequency Cepstral Coefficients.
 
 Copying from the Stanford book, the MFCC, mel frequency cepstral coefficients, is a useful representation of the MFCC waveform that emphasizes aspects of the signal that are relevant for detection of
 phonetic units. The MFCC is a 39-dimensional feature vector consisting of:
