@@ -19,11 +19,7 @@ Luckily we can mathematically select a finely-crafted Coffee Shop Psuedo (nay, a
 
 I have a set of the 100 most common U.S. English names pulled from the [Census Bureau](https://www.ssa.gov/OACT/babynames/decades/century.html) over the last century. I made it 101 by adding my own to the start. With each name $i$, I want to compare each name against each other name and find the single name that is the most acoustically distinct. In more mathematical terms, I'm finding the _pairwise_ correlation (between each name pair). Then, I'm taking the mean mutual coherence value $\mu_i$ of each name $i$ across its pairs to find the _minimum mean pairwise correlation_:
 
-$$
-\boxed{
-i^* = \underset{i}{\operatorname{argmin}}\ \mu_i
-}
-$$
+$\boxed{i^* = \underset{i}{\operatorname{argmin}}\ \mu_i}$
 
 I'll talk here about mutual coherence, then about how I'm actually measuring my names.
 
@@ -31,125 +27,62 @@ I'll talk here about mutual coherence, then about how I'm actually measuring my 
 
 The mutual coherence between two normalized signals is defined as the absolute value of their inner product:
 
-$$
-\boxed{
-\mu_{ij} =
-\left|
-\hat{\mathbf{x}}_i^T
-\hat{\mathbf{x}}_j
-\right|
-}
-$$
+$\boxed{\mu_{ij} =\left|\hat{\mathbf{x}}_i^T\hat{\mathbf{x}}_j\right|}$
 
 Expanding the inner product gives:
 
-$$
-\mu_{ij} =
-\frac{
-\left|
-\sum_{k=0}^{M-1}x_i[k]x_j[k]
-\right|
-}{
-\sqrt{\sum_{k=0}^{M-1}x_i[k]^2}
-\sqrt{\sum_{k=0}^{M-1}x_j[k]^2}
-}
-$$
+$\mu_{ij} =\frac{\left|\sum_{k=0}^{M-1}x_i[k]x_j[k]\right|}{\sqrt{\sum_{k=0}^{M-1}x_i[k]^2}\sqrt{\sum_{k=0}^{M-1}x_j[k]^2}}$
 
 The resulting coherence measurement is bounded:
 
-$$
-0 \leq \mu_{ij} \leq 1
-$$
+$0 \leq \mu_{ij} \leq 1$
 
 
 To make the matrix of every pair, I constructed a symmetric matrix of inner products, sometimes called a [Gram Matrix](https://en.wikipedia.org/wiki/Gram_matrix).
 
 Define the absolute coherence matrix as:
 
-$$
-\mathbf{C} =
-\begin{bmatrix}
-1 & \mu_{12} & \cdots & \mu_{1N} \
-\mu_{21} & 1 & \cdots & \mu_{2N} \
-\vdots & \vdots & \ddots & \vdots \
-\mu_{N1} & \mu_{N2} & \cdots & 1
-\end{bmatrix}
-$$
+$\mathbf{C} =\begin{bmatrix}1 & \mu_{12} & \cdots & \mu_{1N} \\mu_{21} & 1 & \cdots & \mu_{2N} \\vdots & \vdots & \ddots & \vdots \\mu_{N1} & \mu_{N2} & \cdots & 1\end{bmatrix}$
 
 The diagnol elements (cross-correlation between the same name) will be unity - this makes intuitive sense since a name, compared to the same name, will have the same properties.
 
 The matrix is symmetric:
 
-$$
-\mu_{ij} = \mu_{ji}
-$$
+$\mu_{ij} = \mu_{ji}$
 
 Consequently, calculating the coherence between word $i$ and word $j$ eliminates the need to calculate the reverse comparison.
 
 The number of unique pairwise comparisons for a vocabulary of $N$ words is given by the binomial coefficient:
 
-$$
-P = \binom{N}{2}
-$$
+$P = \binom{N}{2}$
 
 Expanding:
 
-$$
-P = \frac{N(N-1)}{2}
-$$
+$P = \frac{N(N-1)}{2}$
 
 For a vocabulary containing 101 words:
 
-$$
-P = \frac{101(100)}{2}
-$$
+$P = \frac{101(100)}{2}$
 
-$$
-\boxed{P = 5050}
-$$
+$\boxed{P = 5050}$
 
 Therefore, you only need 5,050 unique pairwise coherence calculations to determine the order of best-performing names.
 
 As previously stated, this is the common approach for mutual coherence:
 
-$$
-\mu(\mathcal{D}) =
-\max_{i \neq j}
-\left|
-\hat{\mathbf{x}}_i^T
-\hat{\mathbf{x}}_j
-\right|
-$$
+$\mu(\mathcal{D}) =\max_{i \neq j}\left|\hat{\mathbf{x}}_i^T\hat{\mathbf{x}}_j\right|$
 
 But since I'm trying to find the best name against all other names, not just the best pair (ie, if I wanted to never get mistaken for Lucas, I'd pick Joe), I am taking the mean of all pairs:
 
-$$
-\boxed{
-\bar{\mu}(\mathcal{D}) =
-\frac{1}{\binom{N}{2}}
-\sum_{i=1}^{N-1}
-\sum_{j=i+1}^{N}
-\mu_{ij}
-}
-$$
+$\boxed{\bar{\mu}(\mathcal{D}) =\frac{1}{\binom{N}{2}}\sum_{i=1}^{N-1}\sum_{j=i+1}^{N}\mu_{ij}}$
 
 And with the previously mentioned 5050 calculations:
 
-$$
-\bar{\mu} =
-\frac{1}{5050}
-\sum_{i<j}\mu_{ij}
-$$
+$\bar{\mu} =\frac{1}{5050}\sum_{i<j}\mu_{ij}$
 
 The optimization goal is then:
 
-$$
-\boxed{
-\mathcal{D}^{*} =
-\underset{\mathcal{D}}{\operatorname{argmin}}
-\ \bar{\mu}(\mathcal{D})
-}
-$$
+$\boxed{\mathcal{D}^{*} =\underset{\mathcal{D}}{\operatorname{argmin}}\ \bar{\mu}(\mathcal{D})}$
 
 ## Background: Speech Processing Basics (What's in a name?)
 
@@ -159,9 +92,7 @@ Speech processing is a fascinating field of linguistics, sociology, transmission
 
 Obviously we will take the fourier transform of the speech signal to analyze its spectral components. However, speech isn't processed by humans on a linear axis - it's actually a logarthmic scale called a _mel_:
 
-$$
-\operatorname{mel}(f) = 1127 \ln\left(1 + \frac{f}{700}\right)
-$$
+$\operatorname{mel}(f) = 1127 \ln\left(1 + \frac{f}{700}\right)$
 
 The stanford textbook accomplishes this by using filterbanks. Therefore, I can take filter coeffecients as (generally) power-channel measurements over wide bands of my received frequency. We are concerned with the **MFCC* or Mel Frequency Cepstral Coefficients.
 
@@ -181,22 +112,11 @@ spectrum.
 
 In signal processing terms, the cepstrum is more formally defined as the inverse DFT of the log magnitude of the DFT of a signal; hence, for a windowed frame of speech x[n]:
 
-$$
-c[n] = \sum_{k=0}^{N-1}
-\log\left(
-\left|
-\sum_{m=0}^{N-1}
-x[m]e^{-j\frac{2\pi}{N}km}
-\right|
-\right)
-e^{j\frac{2\pi}{N}kn}
-$$
+$c[n] = \sum_{k=0}^{N-1}\log\left(\left|\sum_{m=0}^{N-1}x[m]e^{-j\frac{2\pi}{N}km}\right|\right)e^{j\frac{2\pi}{N}kn}$
 
 For the energy, I simply take the sum over time of the power of the signal:
 
-$$
-\operatorname{Energy} = \sum_{t=t_1}^{t_2} x^2[t]
-$$
+$\operatorname{Energy} = \sum_{t=t_1}^{t_2} x^2[t]$
 
 The MFCC also includes the delta terms, which describe changes in pitch, acceleration, and energy. 
 
