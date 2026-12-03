@@ -45,9 +45,7 @@ All signal vectors (each name) can be arranged into a matrix:
 
 $\mathbf{X} =
 \begin{bmatrix}
-| & | & & |\\
-\mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_N\\
-| & | & & |
+\mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_N
 \end{bmatrix}$
 
 Next, we calculate the inner product for signals at indicies $i$ and $j$:
@@ -57,11 +55,11 @@ $\langle \mathbf{x}_i,\mathbf{x}_j\rangle =
 
 Expanded:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \Sum^{M-1}_{n=0} x_{i}[n]x_{j}[n]$
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \sum_{n=0}^{M-1} x_i[n]x_j[n]$
 
 We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
 
-$\vert\mathbf{x}_i\vert_2 = \sqrt{\sum_{n=0}^{M-1}x_i[n]^2}$
+$\operatorname{norm}_2(\mathbf{x}_i) = \sqrt{\sum_{n=0}^{M-1} x_i[n]^2}$
 
 Or:
 
