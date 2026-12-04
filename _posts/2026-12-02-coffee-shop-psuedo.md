@@ -13,7 +13,7 @@ use_math: true
 
 I have a barely unique name. Everyone has heard my combination of consonants, but not everyone has heard it as a typical first name. Combined with the morning melancholy of a caffeine-deprived dearth and an auditorially audacious acoustic environment, it is very rare (I'm assuming) that my barista will actually get my name right on the first time. At this point I'm wasting precious pre-coffee phonetics to repeat my name, insist yes, it's a real name, and even then hope the judicious barista transcribes it correctly onto my paper cup. 
 
-Luckily we can mathematically select a finely-crafted Coffee Shop Psuedo (nay, a Mocha Moniker, an Iced Late Icognito, a Flat White Fake White Guy, a London... you get the idea) that is, colloquially, **distinct** from other names. Keep reading.
+Luckily we can mathematically select a finely-crafted Coffee Shop Psuedo (nay, a Mocha Moniker, an Iced Latte Icognito, a Flat White Fake White Guy, a London... you get the idea) that is, colloquially, **distinct** from other names. Keep reading.
 
 ## Statistical Approach
 
@@ -149,6 +149,16 @@ In my [code](https://github.com/N2WU/coffee_stats), I had the following steps:
 4. optimize.py - actually calculates the order for mutual coherence and saves as a csv
 5. analysis.py - matplotlib visualization
 
+Below you can see the comparisons for two names, Jacob and Jack. They sound similar so you should expect to see more red (higher correlations) in the MFCC and a higher average correlation on the bottom. Method A does 39 (number of MFCC coefficients) -by-5050 pairwise calculations; Method B takes the average of the 39 values before doing the 5050 calculations.
+
+![example 1](/assets/img/coffee_psuedo/test_W030_W046.png)
+
+And if we try for two other names (Bryan and Vincent):
+
+![example 2](/assets/img/coffee_psuedo/test_W076_W094.png)
+
+It seems like Method A is giving me a higher variance in values for correlation, so I'll use that method.
+
 ## Results
 
 So, what shakes out? Here's the big visualization of the cross-correlation across names:
@@ -166,3 +176,5 @@ I'm not necessarily sold on this one being the most unique. The next two, Walter
 It's one thing to get the word conveyed correctly. It's another thing to get it spelled correctly. Shannon famously had plenty of ideas on [entropy in the english language](https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf) - I imagine a spellchecker with hamming distances could prove some good results.
 
 Curious if I'm looking at the right results here or if my math checks out. Let me know if there's any suggested improvements.
+
+And yes, a version for the ladies will be coming soon!
