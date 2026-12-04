@@ -55,11 +55,11 @@ $\langle \mathbf{x}_i,\mathbf{x}_j\rangle = \mathbf{x}_i^T \mathbf{x}_j$
 
 Expanded:
 
-$\langle \mathbf{x}_i,\mathbf{x}_j\rangle \eq \sum_{n=0}^{M-1}x_i[n]$
+$\langle \mathbf{x}_i,\mathbf{x}_j\rangle$ = $\sum_{n=0}^{M-1}x_i[n]$
 
 We'll normalize these signals so that a higher amplitude signal doesn't have more of an effect than a lower amplitude signal:
 
-$\|\|\mathbf{x}_i \|\|_2 \eq \sqrt{\sum_{n=0}^{M-1} x_i[n]^2}$
+$\|\|\mathbf{x}_i \|\|_2$ = $\sqrt{\sum_{n=0}^{M-1} x_i[n]^2}$
 
 Or:
 
